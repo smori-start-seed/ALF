@@ -2,6 +2,10 @@
 #
 # Übersetzt den Weltzustand in ein Bedeutungsobjekt,
 # das Urasil_light verstehen und verarbeiten kann.
+# Die Grenzen der Urteile stehen in EML/config.py.
+
+from .config import *
+
 
 def interpret(world_state: dict) -> dict:
     s = world_state.get("sphere", {})
@@ -13,26 +17,26 @@ def interpret(world_state: dict) -> dict:
     # Sphere-Harmonie
     h_s = s.get("harmonie")
     if h_s is not None:
-        meaning["sphere_stabil"] = h_s > 0.6
-        meaning["sphere_fragil"] = 0.3 < h_s <= 0.6
-        meaning["sphere_chaos"] = h_s <= 0.3
+        meaning["sphere_stabil"] = h_s > SPHERE_STABIL_AB
+        meaning["sphere_fragil"] = SPHERE_FRAGIL_AB < h_s <= SPHERE_STABIL_AB
+        meaning["sphere_chaos"] = h_s <= SPHERE_FRAGIL_AB
 
     # Sphere-Drift
     d_s = s.get("drift")
     if d_s is not None:
-        meaning["sphere_drift_hoch"] = d_s > 0.4
+        meaning["sphere_drift_hoch"] = d_s > DRIFT_HOCH_AB
 
     # Meta-Harmonie
     h_m = m.get("harmonie")
     if h_m is not None:
-        meaning["meta_stabil"] = h_m > 0.6
-        meaning["meta_chaos"] = h_m <= 0.3
+        meaning["meta_stabil"] = h_m > META_STABIL_AB
+        meaning["meta_chaos"] = h_m <= META_CHAOS_UNTER
 
     # Energie
     e_s = s.get("energy")
     if e_s is not None:
-        meaning["energie_low"] = e_s < 0.3
-        meaning["energie_rich"] = e_s > 0.7
+        meaning["energie_low"] = e_s < ENERGIE_LOW_UNTER
+        meaning["energie_rich"] = e_s > ENERGIE_REICH_AB
 
     # Universe-Shift
     h_u = u.get("harmonie")
