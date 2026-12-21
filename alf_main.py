@@ -3,7 +3,7 @@
 import time
 from engine import Engine
 from saturings import build_world
-from EML.eml import read_world, interpret, apply
+from EML import read_world, interpret, apply
 from Urasil_light.core.alf_bridge import UrasilAgent
 
 def alf_loop(steps=500, delay=0.05):
