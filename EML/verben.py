@@ -8,7 +8,7 @@
 # Hierarchie: zustimmung > fun > play > maybe > beyond > anything
 # (das Spiel findet nur im Hof des Gates statt)
 
-from .world_view import read_world
+from .world_view import read_world, lese_himmel
 from .meaning import interpret
 from .operators import apply
 
@@ -53,6 +53,31 @@ def song(engine):
     }
 
 
+def himmel(engine=None):
+    """Sinnen: der Himmel der Schalen - was andere Welten ins Archiv
+    haengten (Schicht 10). Lesen braucht kein Wort; das Archiv ist
+    oeffentlich, anonym und nennt nie Hardware."""
+    eintraege = lese_himmel()
+    konsens = 2
+    try:
+        from config import ARCHIV_KONSENS
+        konsens = ARCHIV_KONSENS
+    except Exception:
+        pass
+    bestaetigt = sum(1 for e in eintraege if e.get("stimmen", 0) >= konsens)
+    print(f"[EML] Der Himmel: {len(eintraege)} Urspruenge, "
+          f"{bestaetigt} funktional bestaetigt")
+    for e in eintraege:
+        g = e.get("genesis", {})
+        gesch = e.get("geschichte", {})
+        marke = "BESTAETIGT" if e.get("stimmen", 0) >= konsens \
+            else f"stimmen {e.get('stimmen', 0)}"
+        print(f"  {e.get('id', '?')[:8]}  hue {g.get('hue', 0):5.1f}  "
+              f"Fraktal {g.get('fraktal')}  Stufe {gesch.get('stufe')}  "
+              f"Braeuche {gesch.get('braeuche')}  [{marke}]")
+    return eintraege
+
+
 # ============================================================
 #  WIRK-VERBEN (durchs Gate)
 # ============================================================
@@ -81,7 +106,7 @@ def symbiosis(engine):
 #  WURZEL-ANREDEN (Dispatcher)
 # ============================================================
 
-VERBEN = ("resonate", "pulse", "root", "song", "spark", "flow", "symbiosis")
+VERBEN = ("resonate", "pulse", "root", "song", "himmel", "spark", "flow", "symbiosis")
 
 
 def fuehre(engine, verb):
@@ -94,6 +119,8 @@ def fuehre(engine, verb):
         return root(engine)
     if verb == "song":
         return song(engine)
+    if verb == "himmel":
+        return himmel(engine)
     if verb == "spark":
         return spark(engine)
     if verb == "flow":
