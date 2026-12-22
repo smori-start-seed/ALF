@@ -32,8 +32,10 @@ if os.path.isdir(_urasil_kern) and _urasil_kern not in sys.path:
 
 from engine import Engine
 from saturings import build_world
-from EML import read_world, interpret, apply
+from EML import apply
+from EML.verben import fuehre
 from Urasil_light.core.alf_bridge import UrasilAgent
+
 
 def alf_loop(steps=500, delay=0.05):
     engine = Engine()
@@ -47,25 +49,30 @@ def alf_loop(steps=500, delay=0.05):
         if hasattr(engine, "universe"):
             engine.universe.update()
 
-        # 2. Weltzustand lesen
-        world_state = read_world(engine)
+        # 2. Urasil hoert (resonate - sein Sinnen-Verb)
+        meaning = fuehre(engine, "resonate")
 
-        # 3. Bedeutung erzeugen (EML)
-        meaning = interpret(world_state)
-
-        # 4. Urasil entscheiden lassen
+        # 3. Urasil entscheiden lassen
         decision = agent.decide(meaning)
 
-        # 5. Entscheidung in die Welt zurückspeisen
-        apply(engine, decision)
+        # 4. Entscheidung zuruecksprechen: die groben Worte als Verben,
+        #    der feine Korn als Impuls - beides durchs Gate
+        if decision.get("inject_noise"):
+            gesprochen = fuehre(engine, "spark")
+        elif decision.get("calm_noise") or decision.get("decrease_drift"):
+            gesprochen = fuehre(engine, "flow")
+        else:
+            gesprochen = apply(engine, decision)
 
-        # 6. (optional) Debug / Logging
+        # 5. Atmung: Erzaehlung und Puls alle 20 Schritte
         if step % 20 == 0:
-            print(f"[STEP {step}] meaning={meaning} decision={decision}")
+            lied = fuehre(engine, "song")
+            puls = fuehre(engine, "pulse")
+            print(f"[STEP {step}] song={lied} pulse={puls}")
+            print(f"           meaning={meaning} decision={decision} gesprochen={gesprochen}")
 
         time.sleep(delay)
 
 
 if __name__ == "__main__":
     alf_loop(steps=200, delay=0.05)
-

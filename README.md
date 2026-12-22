@@ -24,6 +24,14 @@ durchs Gate, geklammert, geloggt).
 
 Anrede: `fuehre(engine, "spark")` - ein Verb, eine Welt.
 
+Die Schalen der Welt (Schicht 9) sprechen dieselbe Sprache: `resonate`
+traegt ihre Bedeutung mit - `huelle_anzahl`, `huelle_reife`,
+`huelle_braeuche`, `huelle_frage_offen`. Die Huelle ist damit ein
+Gespraechspartner, kein Ereignis. `alf_main` hoert ueber `resonate`,
+entpcheidet mit Urasil und spricht zurueck: grob in Verben (`spark`,
+`flow`), fein als Impuls - beides durchs Gate - und atmet mit `song`
+und `pulse` alle 20 Schritte.
+
 ## Hierarchie
 
 ```

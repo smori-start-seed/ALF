@@ -43,5 +43,13 @@ def interpret(world_state: dict) -> dict:
     if h_u is not None:
         meaning["universe_shift"] = abs(h_u - 0.5)
 
+    # Die Schalen (Schicht 9): Ursprung, Reife, Braeuche, die offene Frage
+    huellen = world_state.get("huellen") or []
+    if huellen:
+        meaning["huelle_anzahl"] = len(huellen)
+        meaning["huelle_reife"] = max(h.get("stufe", 0) for h in huellen)
+        meaning["huelle_braeuche"] = sum(h.get("braeuche", 0) for h in huellen)
+        meaning["huelle_frage_offen"] = any(h.get("frage_offen") for h in huellen)
+
     return meaning
 
