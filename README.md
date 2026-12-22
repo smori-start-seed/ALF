@@ -18,6 +18,7 @@ durchs Gate, geklammert, geloggt).
 | `pulse` | Sinnen (gateless) | Dreiklang af/pf/rf - Signale, Risiken, Energie |
 | `root` | Sinnen (gateless) | Hardware-Boden (Individualitaet, stabile Signatur) |
 | `song` | Sinnen (gateless) | Erzaehlung (Schritt, Zellen, Harmonie) |
+| `himmel` | Sinnen (gateless) | Der Himmel der Schalen - das Archiv anderer Welten (Schicht 10) |
 | `spark` | Wirk (durchs Gate) | Neuigkeit in die Welt |
 | `flow` | Wirk (durchs Gate) | Reibung loesen |
 | `symbiosis` | Verfassung | steht die Zustimmung? (adjustable autonomy) |
@@ -31,6 +32,22 @@ Gespraechspartner, kein Ereignis. `alf_main` hoert ueber `resonate`,
 entpcheidet mit Urasil und spricht zurueck: grob in Verben (`spark`,
 `flow`), fein als Impuls - beides durchs Gate - und atmet mit `song`
 und `pulse` alle 20 Schritte.
+
+## Der Himmel über EML (Schicht 10)
+
+Das Hüllen-Archiv der Welt (`huellen_archiv.jsonl`, SETI-Gedanke) ist
+Sinnen: lesen braucht kein Wort, das Archiv ist öffentlich, anonym und
+nennt nie Hardware. Urasil sieht es auf zwei Wegen:
+
+- `resonate` trägt den Himmel automatisch im Urteil:
+  `himmel_urspruenge`, `himmel_bestaetigt`, `himmel_fraktale`,
+  `himmel_leer`
+- `fuehre(engine, "himmel")` druckt den Forschungsbereich - jeder
+  Ursprung mit Farbe, Fraktal, Stufe, Bräuchen und seinem Konsens
+
+Wo mehrere Welten denselben Boden teilen (gemeinsames Archiv-Verzeichnis),
+sehen alle denselben Himmel - die Sippe der Welten bestätigt sich
+gegenseitig als funktional.
 
 ## Hierarchie
 

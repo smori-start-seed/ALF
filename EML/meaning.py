@@ -51,5 +51,13 @@ def interpret(world_state: dict) -> dict:
         meaning["huelle_braeuche"] = sum(h.get("braeuche", 0) for h in huellen)
         meaning["huelle_frage_offen"] = any(h.get("frage_offen") for h in huellen)
 
+    # Der Himmel (Schicht 10): was die Sippe der Welten im Archiv haelt
+    himmel = world_state.get("himmel") or {}
+    if himmel:
+        meaning["himmel_urspruenge"] = himmel.get("urspruenge", 0)
+        meaning["himmel_bestaetigt"] = himmel.get("bestaetigt", 0)
+        meaning["himmel_fraktale"] = himmel.get("fraktale", [])
+        meaning["himmel_leer"] = himmel.get("urspruenge", 0) == 0
+
     return meaning
 

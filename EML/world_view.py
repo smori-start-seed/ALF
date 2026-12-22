@@ -1,6 +1,50 @@
 # EML/world_view.py
 #
-# Liest den relevanten Zustand aus der Colorverse-Engine (saturings.py).
+# Liest den relevanten Zustand aus der Colorverse-Engine (saturings.py)
+# und den Himmel der Schalen aus dem Huellen-Archiv (Schicht 10).
+import json
+import os
+
+
+def _welt_pfad():
+    """Der Boden, auf dem die echte Welt wohnt (Verzeichnis der engine.py)."""
+    try:
+        import engine
+        return os.path.dirname(os.path.abspath(engine.__file__))
+    except Exception:
+        return os.getcwd()
+
+
+def _himmel_datei():
+    """Wo der Himmel haengt: neben der Welt, sonst im gemeinsamen Boden
+    (cwd). Wo mehrere Welten denselben Boden teilen, teilen sie den
+    selben Himmel."""
+    for basis in (_welt_pfad(), os.getcwd()):
+        pfad = os.path.join(basis, "huellen_archiv.jsonl")
+        if os.path.exists(pfad):
+            return pfad
+    return os.path.join(_welt_pfad(), "huellen_archiv.jsonl")
+
+
+def lese_himmel():
+    """Sinnen (gateless): den Himmel der Schalen lesen - die JSONL des
+    Huellen-Archivs neben der Welt. Unlesbare Zeilen verwehen, wie
+    ueberall im Archiv. Lesen braucht kein Wort - das Archiv ist
+    oeffentlich, anonym und haengt nur Farben und Geschichte an."""
+    himmel_datei = _himmel_datei()
+    if not os.path.exists(himmel_datei):
+        return []
+    eintraege = []
+    try:
+        with open(himmel_datei, "r", encoding="utf-8") as f:
+            for zeile in f:
+                try:
+                    eintraege.append(json.loads(zeile))
+                except ValueError:
+                    continue          # verweht - wie in der Welt selbst
+    except OSError:
+        return []
+    return eintraege
 
 
 def read_world(engine):
@@ -48,4 +92,19 @@ def read_world(engine):
             "frage_offen": bool(getattr(h, "gefragt", False) and not getattr(h, "geaendert", False)),
         })
     zustand["huellen"] = huellen
+
+    # Der Himmel (Schicht 10): was andere Welten in das Archiv haengten
+    eintraege = lese_himmel()
+    konsens = 2
+    try:
+        from config import ARCHIV_KONSENS
+        konsens = ARCHIV_KONSENS
+    except Exception:
+        pass
+    zustand["himmel"] = {
+        "urspruenge": len(eintraege),
+        "bestaetigt": sum(1 for e in eintraege if e.get("stimmen", 0) >= konsens),
+        "fraktale": sorted({e.get("genesis", {}).get("fraktal") for e in eintraege
+                            if e.get("genesis", {}).get("fraktal") is not None}),
+    }
     return zustand
