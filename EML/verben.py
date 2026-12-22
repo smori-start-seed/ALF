@@ -1,0 +1,104 @@
+# EML/verben.py
+#
+# Urasils Wortschatz (Harmony Framework) als root-cmds der einen Sprache.
+# Sinnen-Verben lesen - gateless, denn Sinnen atmet (Resonanz, Puls,
+# Wurzel, Erzaehlung). Wirk-Verben laufen durch apply - mit Gate,
+# geklammert und geloggt (Funke, Fluss).
+#
+# Hierarchie: zustimmung > fun > play > maybe > beyond > anything
+# (das Spiel findet nur im Hof des Gates statt)
+
+from .world_view import read_world
+from .meaning import interpret
+from .operators import apply
+
+
+# ============================================================
+#  SINNEN-VERBEN (lesend, ohne Gate)
+# ============================================================
+
+def resonate(engine):
+    """Sinnen: die Welt lesen und deuten - align with intent."""
+    return interpret(read_world(engine))
+
+
+def pulse(engine):
+    """Sinnen: der Dreiklang af/pf/rf - Signale, Risiken, Energie."""
+    uni = getattr(engine, "universe", None)
+    af = getattr(uni, "harmonie", None)
+    pf = 1.0 - getattr(uni, "drift", 0.0) if uni is not None else None
+    stoer = engine.harmonie_feld.get("stoerimpulse", 0.0)
+    rf = max(0.0, min(1.0, 1.0 - stoer))
+    return {"af": af, "pf": pf, "rf": round(rf, 3)}
+
+
+def root(engine):
+    """Sinnen: der Hardware-Boden - die Wurzel, auf der alles steht."""
+    try:
+        from HwScan import individualitaet, stabile_signatur
+        return {
+            "individualitaet": round(individualitaet(), 3),
+            "signatur": stabile_signatur()[:16],
+        }
+    except ImportError:
+        return {"individualitaet": None, "signatur": None}
+
+
+def song(engine):
+    """Sinnen: die Erzaehlung - wo steht das Leben in seiner eigenen Zeit."""
+    return {
+        "schritt": getattr(engine, "step_count", 0),
+        "zellen": len(getattr(engine, "zellen", [])),
+        "harmonie": round(engine.harmonie_feld.get("global_harmonie", 0.0), 3),
+    }
+
+
+# ============================================================
+#  WIRK-VERBEN (durchs Gate)
+# ============================================================
+
+def spark(engine):
+    """Wirk: Neuigkeit in die Welt - inject novelty (durchs Gate)."""
+    return apply(engine, {"inject_noise": True})
+
+
+def flow(engine):
+    """Wirk: Reibung loesen - simplify (durchs Gate)."""
+    return apply(engine, {"calm_noise": True, "decrease_drift": True})
+
+
+def symbiosis(engine):
+    """Verfassung: steht die Zustimmung - adjustable autonomy in Zahlen."""
+    try:
+        from Gate import darf
+        schritt = getattr(engine, "step_count", 0)
+        return {"eml-sprache": darf("eml-sprache", schritt)}
+    except ImportError:
+        return {"eml-sprache": False, "grund": "kein Gate im Haus"}
+
+
+# ============================================================
+#  WURZEL-ANREDEN (Dispatcher)
+# ============================================================
+
+VERBEN = ("resonate", "pulse", "root", "song", "spark", "flow", "symbiosis")
+
+
+def fuehre(engine, verb):
+    """Die Wurzel-Anrede: ein Verb, eine Welt. Urasil spricht in die Welt."""
+    if verb == "resonate":
+        return resonate(engine)
+    if verb == "pulse":
+        return pulse(engine)
+    if verb == "root":
+        return root(engine)
+    if verb == "song":
+        return song(engine)
+    if verb == "spark":
+        return spark(engine)
+    if verb == "flow":
+        return flow(engine)
+    if verb == "symbiosis":
+        return symbiosis(engine)
+    print(f"[EML] Unbekanntes Verb: {verb} - bekannte: {', '.join(VERBEN)}")
+    return None
