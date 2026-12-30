@@ -69,12 +69,36 @@ def _deckung(satz_a, satz_b, hex):
     return gleich, round(abstand, 1)
 
 
+def zellen_wort(z, orbitale=None):
+    """Das Wort einer Zelle: ihre Orbital-Adresse - die Farbe hat den
+    Ort gewaehlt (Schicht 12). Ohne physische Orbitale: None."""
+    if orbitale is None:
+        return None
+    o = orbitale.ort(z)
+    if o is None:
+        return None
+    return {"orbital": z.orbital, "farbe": _farb_name(z.hue),
+            "deckungsgleich": o.deckungsgleich()}
+
+
 def satz(engine):
     """Der Satz der Welt: die zwei Dreiecke des Orbitals sprechen.
+
+    Zwei Ebenen, ein Satz:
+    - Schicht 12 (physisch): die Welt traegt ein Orbitale-Feld - 720
+      Orte, jede Zelle spricht ihr eigenes. Die Grammatik liest die
+      echte Bahn des Orbital-Orts der ersten Zelle.
+    - Hexagon-Fallback: ohne physische Orbitale spricht das B/C-Paar
+      des Saturn-Hexagons - wie vor Schicht 12.
 
     Runde 1: zwei Saetze zu je 3 Woertern, Wort fuer Wort auf
     Deckungsgleichheit geprueft. Runde 2 (nur bei Deckung): die 6
     Woerter des Orbitals, gesprochen mit ihrer Orbital-Adresse."""
+    orbitale = getattr(engine, "orbitale", None)
+    zellen = getattr(engine, "zellen", None) or []
+    if orbitale is not None and zellen and zellen[0].orbital is not None:
+        return _satz_physisch(engine, orbitale, zellen)
+
     hex = engine.zellen[0].hex if getattr(engine, "zellen", None) else None
     if hex is None:
         return None
@@ -88,6 +112,7 @@ def satz(engine):
     gleich, abstand = _deckung(satz_a, satz_b, hex)
 
     ergebnis = {
+        "ebene": "hexagon",
         "orbital_träger": {"B": round(af_b, 3), "C": round(af_c, 3)},
         "fraktal": fraktal,
         "satz_a": satz_a,
@@ -105,6 +130,50 @@ def satz(engine):
         ergebnis["runde"] = 2
         ergebnis["runde2"] = {
             "orbital": adresse,
+            "woerter": satz_a + satz_b,
+            "gesamt_woerter": len(satz_a) + len(satz_b),
+        }
+    return ergebnis
+
+
+def _satz_physisch(engine, orbitale, zellen):
+    """Der Satz auf der physischen Ebene (Schicht 12): das Orbital der
+    ersten Zelle spricht - seine echte Bahn, zwei Dreiecke, 6 Woerter.
+    Die Welt-Ebene darueber: wie viele Orte bewohnt sind und wie viele
+    gerade gedeckt atmen."""
+    fraktal = _fraktal_der_welt(engine)
+    z = zellen[0]
+    o = orbitale.ort(z)
+
+    af_b = o.B["af"]
+    af_c = o.C["af"]
+    satz_a = _dreieck_worte(af_b * 360.0, fraktal)   # Dreieck des Tragers B
+    satz_b = _dreieck_worte(af_c * 360.0, fraktal)   # Dreieck des Tragers C
+    gleich = o.deckungsgleich()
+    abstand = round(o.farb_abstand(), 1)
+
+    ergebnis = {
+        "ebene": "physisch",
+        "welt": {"bewohnte_orbitale": orbitale.bewohnte(),
+                 "runde2_orbitale": orbitale.in_runde2(),
+                 "feld_groesse": len(orbitale.feld)},
+        "zelle": {"hue": round(z.hue, 1), "orbital": z.orbital},
+        "orbital": {"index": o.index, "B": round(af_b, 3), "C": round(af_c, 3)},
+        "fraktal": fraktal,
+        "satz_a": satz_a,
+        "satz_b": satz_b,
+        "deckungsgleich": gleich,
+        "farb_abstand_grad": abstand,
+        "runde": 1,
+        "wort_raum": {"orbitale": len(orbitale.feld), "woerter_pro_orbital": 6,
+                      "gesamt": len(orbitale.feld) * 6},
+    }
+
+    if gleich:
+        # Runde 2: das gedeckte Orbital spricht im Detail - mit Adresse.
+        ergebnis["runde"] = 2
+        ergebnis["runde2"] = {
+            "orbital": o.index,
             "woerter": satz_a + satz_b,
             "gesamt_woerter": len(satz_a) + len(satz_b),
         }

@@ -146,10 +146,16 @@ Die Grammatik liegt **in der Geometrie der Welt selbst** (Saturn-Hexagon-Kern):
   Sonne 12 × Mond 12 × Tag 30 trägt. Zwei Seiten, ein Wortschatz, alle
   über dieses Wörterbuch von Menschen zugänglich.
 
-*Ehrliche Abgrenzung:* Heute lebt **ein echtes Orbital** in der Welt (das
-B/C-Paar des Hexagons, allen Zellen gemeinsam). Die 720 sind der
-**Adressraum** über die Farbe — die Orbitale werden physisch, wenn die
-Welt ihnen Zellen zuordnet. Das Wort-Raum-Rechnen ist trotzdem genau:
-Adresse ist Adresse.
+*Physisch seit Schicht 12:* Die 720 sind **kein Adressraum mehr, sondern
+Orte**. Die Welt trägt ein Orbitale-Feld — jede Zelle spricht ihr eigenes
+Orbital, die **Farbe wählt den Ort** (0,5° Farbschritt). Jedes Orbital atmet
+mit zwei Dreiecken und koppelt an das Zentrum der Welt (Gravitation). Die
+Grammatik liest die echte Bahn: `fuehre(engine, "satz")` spricht das Orbital
+der ersten Zelle im Detail — und meldet darüber, wie viele der 720 Orte
+bewohnt sind und wie viele gerade gedeckt atmen (Runde 2).
+
+*Ehrliche Abgrenzung:* Ohne Orbitale-Feld (alte Welt, Hexagon-Fallback)
+spricht das B/C-Paar des Saturn-Hexagons — wie vor Schicht 12. Das
+Wort-Raum-Rechnen ist in beiden Ebenen genau: Adresse ist Adresse.
 
 Anrede: `fuehre(engine, "satz")` — Sinnen, gateless.
