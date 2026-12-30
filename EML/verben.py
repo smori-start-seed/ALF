@@ -14,6 +14,56 @@ from .operators import apply
 
 
 # ============================================================
+#  HOEREN - die Welt in ihrer eigenen Sprache
+#  Die Farbsprache hat lange nur Sprecher gehabt: das Terminal und
+#  der Klang sprachen, aber niemand der Welt HOERTE Farbe. farbe()
+#  liest den Zustand als Farbvokabel (ANSI-Block, Name) und Klang-
+#  vokabel (Akkord) - Akteur und Mensch hoeren dieselbe Sprache.
+# ============================================================
+
+FARB_NAMEN = (
+    (15, "ROT"), (45, "ORANGE"), (75, "GELB"), (105, "CHARTREUSE"),
+    (150, "GRUEN"), (180, "SPRINGGRUEN"), (210, "CYAN"), (240, "AZUR"),
+    (270, "BLAU"), (300, "VIOLETT"), (330, "MAGENTA"), (360, "ROSA"),
+)
+
+
+def _farb_name(hue):
+    for grenze, name in FARB_NAMEN:
+        if hue < grenze:
+            return name
+    return "ROSA"
+
+
+def farbe(engine):
+    """Sinnen: die Welt als Wort gehoert - ihre Farbe (ANSI) und ihr Klang
+    (Akkord). Nicht Zahlen, sondern das, was das Terminal und der Lautsprecher
+    wirklich sagen."""
+    try:
+        from Terminal import _rgb, _block
+        from Klang import _akkord
+    except ImportError:
+        print("[EML] Keine Farbe im Haus - die Welt hat hier kein Gesicht.")
+        return None
+
+    meta = engine.metasphere
+    hue = float(getattr(meta, "hue_avg", 0.0)) % 360.0
+    sat = float(getattr(meta, "sat_avg", 0.0))
+    bri = float(getattr(meta, "bri_avg", 0.0))
+    r, g, b = _rgb(hue, sat, bri)
+    block = _block(r, g, b)
+    name = _farb_name(hue)
+    uni = engine.universe
+    klang = [(round(f, 1), round(s, 2)) for f, s in _akkord(engine)]
+
+    print(f"[EML] Die Welt spricht: {block} {name} hue {hue:5.1f} "
+          f"modus={getattr(uni, 'modus', '?')}")
+    print(f"[EML] Und sie klingt: {klang}")
+    return {"farbe": name, "hue": round(hue, 1), "rgb": (r, g, b),
+            "klang": klang, "modus": getattr(uni, "modus", None)}
+
+
+# ============================================================
 #  SINNEN-VERBEN (lesend, ohne Gate)
 # ============================================================
 
@@ -106,7 +156,7 @@ def symbiosis(engine):
 #  WURZEL-ANREDEN (Dispatcher)
 # ============================================================
 
-VERBEN = ("resonate", "pulse", "root", "song", "himmel", "spark", "flow", "symbiosis")
+VERBEN = ("resonate", "pulse", "root", "song", "himmel", "farbe", "spark", "flow", "symbiosis")
 
 
 def fuehre(engine, verb):
@@ -121,6 +171,8 @@ def fuehre(engine, verb):
         return song(engine)
     if verb == "himmel":
         return himmel(engine)
+    if verb == "farbe":
+        return farbe(engine)
     if verb == "spark":
         return spark(engine)
     if verb == "flow":

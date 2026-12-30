@@ -22,3 +22,9 @@ META_CHAOS_UNTER = 0.3     # meta darunter: chaos
 
 ENERGIE_LOW_UNTER = 0.3    # energie darunter: hungrig
 ENERGIE_REICH_AB = 0.7     # energie darueber: gesaettigt
+
+# ------------------------------------------------------------
+#  DAS INNERE GERICHT
+# ------------------------------------------------------------
+
+EML_SCHATTEN = True        # Wirk-Woerter laufen erst durch den Schattenlauf (Grundsatz 2)

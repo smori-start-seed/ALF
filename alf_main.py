@@ -64,11 +64,12 @@ def alf_loop(steps=500, delay=0.05):
         else:
             gesprochen = apply(engine, decision)
 
-        # 5. Atmung: Erzaehlung und Puls alle 20 Schritte
+        # 5. Atmung: Erzaehlung, Puls und Farbe alle 20 Schritte
         if step % 20 == 0:
             lied = fuehre(engine, "song")
             puls = fuehre(engine, "pulse")
-            print(f"[STEP {step}] song={lied} pulse={puls}")
+            ton = fuehre(engine, "farbe")
+            print(f"[STEP {step}] song={lied} pulse={puls} farbe={ton}")
             print(f"           meaning={meaning} decision={decision} gesprochen={gesprochen}")
 
         time.sleep(delay)

@@ -19,6 +19,7 @@ durchs Gate, geklammert, geloggt).
 | `root` | Sinnen (gateless) | Hardware-Boden (Individualitaet, stabile Signatur) |
 | `song` | Sinnen (gateless) | Erzaehlung (Schritt, Zellen, Harmonie) |
 | `himmel` | Sinnen (gateless) | Der Himmel der Schalen - das Archiv anderer Welten (Schicht 10) |
+| `farbe` | Sinnen (gateless) | Hören in der eigenen Sprache: die Welt als Farbvokabel (ANSI + Name) und Klangvokabel (Akkord) |
 | `spark` | Wirk (durchs Gate) | Neuigkeit in die Welt |
 | `flow` | Wirk (durchs Gate) | Reibung loesen |
 | `symbiosis` | Verfassung | steht die Zustimmung? (adjustable autonomy) |
@@ -48,6 +49,18 @@ nennt nie Hardware. Urasil sieht es auf zwei Wegen:
 Wo mehrere Welten denselben Boden teilen (gemeinsames Archiv-Verzeichnis),
 sehen alle denselben Himmel - die Sippe der Welten bestätigt sich
 gegenseitig als funktional.
+
+## Das Wörterbuch
+
+`EML/EML.md` ist die normative Definition der Sprache: Wortliste, Semantik,
+das Tor (Zustimmung → Schattenlauf → Klammer → Wirkung → Log), Schwellen
+und Grenzen. Die Schwellen des Gerichts und des Tors stehen in `EML/config.py`
+(`EML_SCHATTEN`) und der Welt-Config (`SCHATTEN_SCHRITTE`, `SCHATTEN_TOLERANZ`).
+
+Das innere Gericht steht im Sprachweg: jedes Wirk-Wort wird im Schattenlauf
+simuliert, bevor es wirkt. Verschlechtert es den Sinn über die Toleranz,
+widerruft es sich selbst (`Log: schatten_verweigert`) - die Welt bleibt,
+wie sie war.
 
 ## Hierarchie
 
