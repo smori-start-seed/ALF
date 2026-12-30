@@ -20,7 +20,7 @@ try:
 except ImportError:
     GATE_LEBT = False
 
-from .config import EML_SCHATTEN
+from .config import EML_SCHATTEN, ENERGIE_LOW_UNTER
 
 
 # ============================================================
@@ -115,8 +115,38 @@ def _klammer(wert):
     return max(0.0, min(1.0, wert))
 
 
+# ============================================================
+#  MITGEHEN VOR FUEHREN (Schicht 13, hart)
+#  Pacing, angepasst: die Welt prueft, OB sie ein Wort ueberhaupt
+#  traegt - BEVOR der Schattenlauf fragt, WOHIN es fuehrt. Was die
+#  Welt nicht traegt, wird verweigert, nicht gedrosselt: das Log
+#  zeigt ein klares Nein, der Weltzustand bleibt unberuehrt.
+# ============================================================
+
+def _pacing(engine, decision):
+    """None, wenn die Welt das Wort traegt - sonst der Grund des Nein."""
+    hf = engine.harmonie_feld
+    if decision.get("calm_noise") and hf.get("global_drift", 0) <= 0.0:
+        return "nichts zu beruhigen - die Welt traegt keinen Fluss"
+    if decision.get("inject_noise"):
+        zellen = getattr(engine, "zellen", None) or []
+        if zellen:
+            energie = sum(z.energy for z in zellen) / len(zellen)
+            if energie < ENERGIE_LOW_UNTER:
+                return (f"die Welt ist hungrig (Energie {energie:.2f} < "
+                        f"{ENERGIE_LOW_UNTER}) - kein Funke")
+    return None
+
+
 def apply(engine, decision):
     if not _erlaubnis(engine):
+        return False
+
+    # Das Mitgehen: traegt die Welt dieses Wort ueberhaupt?
+    grund = _pacing(engine, decision)
+    if grund is not None:
+        _loggen(EML_KANAL, "pacing_verweigert", erlaubt=False)
+        print(f"[EML] Das Mitgehen verweigert: {grund}.")
         return False
 
     # Das innere Gericht: das Wort wird simuliert, bevor es wirkt

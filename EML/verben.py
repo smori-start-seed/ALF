@@ -125,6 +125,35 @@ def satz(engine):
     return ergebnis
 
 
+def nenn(engine, wort=None):
+    """Sinnen: die Nomen der Welt (Schicht 13). Ohne Wort das Verzeichnis
+    aller Schalen-Namen; mit Wort die Schale, die darauf antwortet -
+    der Anker: die Schale sagt Ja zu ihrem Wort."""
+    from .begriffe import nenn as _nenn
+    ergebnis = _nenn(engine, wort)
+    if wort is not None:
+        print(f"[EML] '{wort}' -> {ergebnis.get('antwort')}"
+              + (f" (Grundwort {ergebnis['grundwort']}, f{ergebnis['fraktal']})"
+                 if ergebnis.get("gehoert") else ""))
+    else:
+        print(f"[EML] {ergebnis['schalen']} Schalen, {ergebnis['namen']} Nomen, "
+              f"{ergebnis['getaufte']} getauft - z.B. {', '.join(ergebnis['beispiel'])}")
+    return ergebnis
+
+
+def sinn(engine):
+    """Sinnen: die Deutungen der Welt (Schicht 13) - das Urteil UND die
+    Umdeutungen daneben, jede mit dem Messwert (Messregel). Mehrere
+    Lesarten tragen nebeneinander; der Interactor waehlt."""
+    from .meaning import umdeutungen
+    lesarten = umdeutungen(engine)
+    for l in lesarten:
+        print(f"[EML] {l['lesart']} {l['messwert']} - {l['umdeutung']}")
+    if not lesarten:
+        print("[EML] Die Welt sagt nichts - kein Zustand verlangt eine Deutung.")
+    return {"umdeutungen": lesarten, "interpretation": interpret(read_world(engine))}
+
+
 def himmel(engine=None):
     """Sinnen: der Himmel der Schalen - was andere Welten ins Archiv
     haengten (Schicht 10). Lesen braucht kein Wort; das Archiv ist
@@ -178,7 +207,7 @@ def symbiosis(engine):
 #  WURZEL-ANREDEN (Dispatcher)
 # ============================================================
 
-VERBEN = ("resonate", "pulse", "root", "song", "himmel", "farbe", "satz", "spark", "flow", "symbiosis")
+VERBEN = ("resonate", "pulse", "root", "song", "himmel", "farbe", "satz", "nenn", "sinn", "spark", "flow", "symbiosis")
 
 
 def fuehre(engine, verb):
@@ -197,6 +226,10 @@ def fuehre(engine, verb):
         return farbe(engine)
     if verb == "satz":
         return satz(engine)
+    if verb == "nenn":
+        return nenn(engine)
+    if verb == "sinn":
+        return sinn(engine)
     if verb == "spark":
         return spark(engine)
     if verb == "flow":
