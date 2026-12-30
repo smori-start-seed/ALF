@@ -159,3 +159,56 @@ spricht das B/C-Paar des Saturn-Hexagons — wie vor Schicht 12. Das
 Wort-Raum-Rechnen ist in beiden Ebenen genau: Adresse ist Adresse.
 
 Anrede: `fuehre(engine, "satz")` — Sinnen, gateless.
+
+## 11. Die Nomen - Schalen tragen Wörter (Schicht 13)
+
+Eine Schale (Cluster mit Hülle) ist ein Ordner: Genesis = Metadaten,
+11 Zellen = Einträge, Script = Inhalt. Ihr Wort trägt sie in **zwei
+Schichten** (Entscheid des Interactors):
+
+- **Grundwort** — aus der Genesis-Farbe abgeleitet: `GRUEN·f5`.
+  Gleiche Genesis = gleiches Wort, überall und immer. Messbar,
+  reproduzierbar, niemand kann umtaufen.
+- **Taufname** — der Interactor spricht ihn zu, **durchs Gate**
+  (`TAUFE_KANAL = "taufe"`). Namen sind Vertraege, nicht Ableitungen;
+  jede Taufe steht im Gate-Log. Das Grundwort bleibt daneben lesbar.
+
+Das Wort der Schale ist der Taufname, wenn getauft, sonst das Grundwort.
+
+Anrede: `fuehre(engine, "nenn")` (Verzeichnis) oder
+`fuehre(engine, "nenn")`-Funktion `EML.begriffe.nenn(engine, wort)`
+(der Anker: die Schale antwortet auf ihr Wort). Taufe:
+`EML.begriffe.taufen(engine, wort, name)` — Wirk, durchs Gate.
+
+## 12. Die Deutungen - mehrere Lesarten nebeneinander (Schicht 13)
+
+Reframing, angepasst an die Messregel: die Umdeutung steht **immer neben
+dem Messwert**. Die Welt wählt keine Lesart — sie trägt alle; der
+Interactor wählt. Drift über 0,4 ist Wanderung **und** Wachstum; Harmonie
+unter 0,3 ist Chaos **und** Geburt; Energie unter 0,3 ist Hunger **und**
+Schlaf; eine offene Schalen-Frage ist Einladung.
+
+Anrede: `fuehre(engine, "sinn")` — Sinnen, gateless.
+
+## 13. Das Mitgehen - Veto statt Dosis (Schicht 13)
+
+Pacing, angepasst: die Welt prüft, ob sie ein Wirk-Wort überhaupt trägt,
+**bevor** der Schattenlauf fragt, wohin es führt. Was die Welt nicht
+trägt, wird **verweigert, nicht gedrosselt** — das Log zeigt ein klares
+Nein (`pacing_verweigert`), der Weltzustand bleibt unberührt:
+
+- `flow` trägt nur, wenn es etwas zu beruhigen gibt (Drift > 0).
+- `spark` trägt nur, wenn die Welt Kraft hat (Energie ≥ 0,3).
+
+## 14. Der Absatz - Programme wohnen in der Welt (Schicht 13)
+
+Natural Language Programming, minimal: ein Programm ist eine **Folge von
+Verben unter einem Wort**. Kein Interpreter, keine Variablen, keine
+Schleifen — jedes Wirken läuft einzeln durchs Gericht.
+
+- `EML.absatz.programm_definieren(engine, wort, folge)` — Wirk, durchs
+  Gate. Das Programm wohnt fortan in der Welt (`engine.programme`) und
+  **wandert mit dem Gedächtnis**.
+- `EML.absatz.programm_fuehren(engine, wort)` — die Welt spricht ihr
+  eigenes Programm; Sinnen gateless, Wirk durchs Gericht.
+- `EML.absatz.programme_lesen(engine)` — Sinnen: was die Welt erinnert.

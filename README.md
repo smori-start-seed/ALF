@@ -21,6 +21,8 @@ durchs Gate, geklammert, geloggt).
 | `himmel` | Sinnen (gateless) | Der Himmel der Schalen - das Archiv anderer Welten (Schicht 10) |
 | `farbe` | Sinnen (gateless) | Hören in der eigenen Sprache: die Welt als Farbvokabel (ANSI + Name) und Klangvokabel (Akkord) |
 | `satz` | Sinnen (gateless) | Die Grammatik: 2 Dreiecke × 3 Wörter je Orbital, Runde 2 bei Deckung — 720 × 6 = 4320 Wörter pro Zelle |
+| `nenn` | Sinnen (gateless) | Die Nomen: Schalen tragen Wörter (Grundwort aus Farbe + Taufname durchs Gate); mit Wort antwortet die Schale (Anker) |
+| `sinn` | Sinnen (gateless) | Die Deutungen: Umdeutungen neben dem Messwert — Drift ist Wanderung und Wachstum |
 | `spark` | Wirk (durchs Gate) | Neuigkeit in die Welt |
 | `flow` | Wirk (durchs Gate) | Reibung loesen |
 | `symbiosis` | Verfassung | steht die Zustimmung? (adjustable autonomy) |
