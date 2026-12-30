@@ -1,96 +1,66 @@
 # ALF
-An interpretation of digital emergent growth into simulation as ALF (Artificial Life Framework)
 
-## Die eine Sprache (EML)
+Artificial Life Framework — the language and interpretation layer between
+the [Colorverse](../Colorverse) simulation (the world) and
+[Urasil_light](../Urasil_light) (the pulse).
 
-EML (Emergent Modulation Layer) ist die Bedeutungssprache zwischen der Welt
-(Colorverse) und dem Puls (Urasil_light / EMACK). Drei Schichten:
-`world_view` (lesen) -> `meaning` (deuten) -> `operators` (wirken - nur
-durchs Gate, geklammert, geloggt).
+## What it is
 
-## Urasils Verben (Harmony Framework) als root-cmds
+A **verb-based API layer** (EML — Emergent Modulation Layer) that translates
+between an agent system and a simulation world. Three layers:
 
-`EML/verben.py` uebersetzt Urasils Wortschatz in Organe der Welt:
+1. **world_view** — read the world state (no permission needed)
+2. **meaning** — interpret what the state means
+3. **operators** — act on the world (requires consent via the Gate)
 
-| Verb | Art | Organ |
-|---|---|---|
-| `resonate` | Sinnen (gateless) | Welt lesen und deuten |
-| `pulse` | Sinnen (gateless) | Dreiklang af/pf/rf - Signale, Risiken, Energie |
-| `root` | Sinnen (gateless) | Hardware-Boden (Individualitaet, stabile Signatur) |
-| `song` | Sinnen (gateless) | Erzaehlung (Schritt, Zellen, Harmonie) |
-| `himmel` | Sinnen (gateless) | Der Himmel der Schalen - das Archiv anderer Welten (Schicht 10) |
-| `farbe` | Sinnen (gateless) | Hören in der eigenen Sprache: die Welt als Farbvokabel (ANSI + Name) und Klangvokabel (Akkord) |
-| `satz` | Sinnen (gateless) | Die Grammatik: 2 Dreiecke × 3 Wörter je Orbital, Runde 2 bei Deckung — 720 × 6 = 4320 Wörter pro Zelle |
-| `nenn` | Sinnen (gateless) | Die Nomen: Schalen tragen Wörter (Grundwort aus Farbe + Taufname durchs Gate); mit Wort antwortet die Schale (Anker) |
-| `sinn` | Sinnen (gateless) | Die Deutungen: Umdeutungen neben dem Messwert — Drift ist Wanderung und Wachstum |
-| `spark` | Wirk (durchs Gate) | Neuigkeit in die Welt |
-| `flow` | Wirk (durchs Gate) | Reibung loesen |
-| `symbiosis` | Verfassung | steht die Zustimmung? (adjustable autonomy) |
+## Verbs
 
-Anrede: `fuehre(engine, "spark")` - ein Verb, eine Welt.
+Defined in `EML/verben.py`. Called as `fuehre(engine, "verb")`.
 
-Die Schalen der Welt (Schicht 9) sprechen dieselbe Sprache: `resonate`
-traegt ihre Bedeutung mit - `huelle_anzahl`, `huelle_reife`,
-`huelle_braeuche`, `huelle_frage_offen`. Die Huelle ist damit ein
-Gespraechspartner, kein Ereignis. `alf_main` hoert ueber `resonate`,
-entpcheidet mit Urasil und spricht zurueck: grob in Verben (`spark`,
-`flow`), fein als Impuls - beides durchs Gate - und atmet mit `song`
-und `pulse` alle 20 Schritte.
+| Verb | Type | Effect |
+|------|------|--------|
+| `resonate` | Sense (no gate) | Read and interpret world state |
+| `pulse` | Sense (no gate) | Read af/pf/rf frequency signals |
+| `root` | Sense (no gate) | Read hardware fingerprint |
+| `song` | Sense (no gate) | Narrate step count, cell count, harmony |
+| `himmel` | Sense (no gate) | Read the shared archive |
+| `farbe` | Sense (no gate) | Output world state as ANSI color + audio chord |
+| `spark` | Act (via Gate) | Add a disturbance impulse |
+| `flow` | Act (via Gate) | Reduce friction/drift |
+| `symbiosis` | Constitution | Check if consent stands |
 
-## Der Himmel über EML (Schicht 10)
+## The Gate
 
-Das Hüllen-Archiv der Welt (`huellen_archiv.jsonl`, SETI-Gedanke) ist
-Sinnen: lesen braucht kein Wort, das Archiv ist öffentlich, anonym und
-nennt nie Hardware. Urasil sieht es auf zwei Wegen:
+Every "act" verb passes through a 5-step sequence (defined in `EML/EML.md`):
 
-- `resonate` trägt den Himmel automatisch im Urteil:
-  `himmel_urspruenge`, `himmel_bestaetigt`, `himmel_fraktale`,
-  `himmel_leer`
-- `fuehre(engine, "himmel")` druckt den Forschungsbereich - jeder
-  Ursprung mit Farbe, Fraktal, Stufe, Bräuchen und seinem Konsens
+1. **Consent** — check ledger for prior approval
+2. **Shadow run** — simulate the world before/after, veto if harmony degrades
+3. **Clamp** — clamp all values to 0..1
+4. **Act** — apply the change
+5. **Log** — write to gate log
 
-Wo mehrere Welten denselben Boden teilen (gemeinsames Archiv-Verzeichnis),
-sehen alle denselben Himmel - die Sippe der Welten bestätigt sich
-gegenseitig als funktional.
+## Modules
 
-## Das Wörterbuch
+| Module | Purpose |
+|--------|---------|
+| `EML/world_view.py` | Read world state, hulls, archive |
+| `EML/meaning.py` | Interpret state, produce judgments |
+| `EML/operators.py` | The gate: consent, clamp, shadow run, act, log |
+| `EML/verben.py` | Verb definitions and `fuehre()` dispatcher |
+| `EML/grammatik.py` | Grammar from orbital geometry |
+| `EML/begriffe.py` | Nouns: words carried by hulls |
+| `EML/absatz.py` | Programs stored in the world |
+| `EML/EML.md` | Normative language specification |
 
-`EML/EML.md` ist die normative Definition der Sprache: Wortliste, Semantik,
-das Tor (Zustimmung → Schattenlauf → Klammer → Wirkung → Log), Schwellen
-und Grenzen. Die Schwellen des Gerichts und des Tors stehen in `EML/config.py`
-(`EML_SCHATTEN`) und der Welt-Config (`SCHATTEN_SCHRITTE`, `SCHATTEN_TOLERANZ`).
-
-Das innere Gericht steht im Sprachweg: jedes Wirk-Wort wird im Schattenlauf
-simuliert, bevor es wirkt. Verschlechtert es den Sinn über die Toleranz,
-widerruft es sich selbst (`Log: schatten_verweigert`) - die Welt bleibt,
-wie sie war.
-
-## Die Organe (Module)
-
-| Modul | Art | Was es traegt |
-|---|---|---|
-| `EML/world_view.py` | Sinnen | die Welt lesen: Zustand, Huellen, Himmel vom Boden |
-| `EML/meaning.py` | Sinnen | deuten: Urteile **und** Umdeutungen daneben (Schicht 13) |
-| `EML/operators.py` | Tor | das Tor: Zustimmung, Klammer, Pacing (Veto), Schattenlauf, Wirkung, Log |
-| `EML/verben.py` | Wurzel | 12 Verben + `fuehre(engine, verb)` - ein Verb, eine Welt |
-| `EML/grammatik.py` | Sinnen | die Grammatik aus der Geometrie: Saetze aus physischen Orbitale (Schicht 12) |
-| `EML/begriffe.py` | Sinnen/Wirk | die Nomen: Grundwort + Taufe, der Anker (Schicht 13) |
-| `EML/absatz.py` | Wirk | der Absatz: Programme wohnen in der Welt und wandern mit dem Gedaechtnis (Schicht 13) |
-| `EML/EML.md` | Wortbuch | die normative Definition der Sprache (paragraphs 1-14) |
-
-## Hierarchie
-
-```
-zustimmung > fun > play > maybe > beyond > anything
-```
-
-`fun` ist Urasils Ton der Existenz - aber das Spiel findet nur im Hof
-des Gates statt. Das Gate macht den Spass sicher, der Spass macht das
-Gate lebenswert.
-
-## Laufen
+## Running
 
 ```bash
-# Nachbar-Klon noetig: ../Colorverse (die Welt)
+# Requires Colorverse as a sibling clone
 python3 alf_main.py
 ```
+
+## Honest assessment
+
+EML is a structured API with a consent framework — not a natural language,
+not a programming language, not AI. It is a thin translation layer with
+interesting safety properties (consent-gated actions, shadow simulation).
