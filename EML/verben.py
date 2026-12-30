@@ -103,6 +103,28 @@ def song(engine):
     }
 
 
+def satz(engine):
+    """Sinnen: die Grammatik der Welt - die zwei Dreiecke des Orbitals
+    sprechen ihre Saetze (je 3 Woerter aus Farbe + Fraktal). Bei
+    Deckungsgleichheit steigt der Satz in Runde 2: 6 Woerter mit
+    Orbital-Adresse. 720 Orbitale x 6 = 4320 Woerter pro Zelle."""
+    from .grammatik import satz as _satz
+    ergebnis = _satz(engine)
+    if ergebnis is None:
+        print("[EML] Kein Orbital im Haus - die Welt hat hier keine Geometrie.")
+        return None
+    if ergebnis["runde"] == 2:
+        r2 = ergebnis["runde2"]
+        print(f"[EML] Runde 2 - Orbital {r2['orbital']}/720 (Deckung "
+              f"{ergebnis['farb_abstand_grad']} Grad): "
+              f"{' | '.join(r2['woerter'])}")
+    else:
+        print(f"[EML] Runde 1 - Abstand {ergebnis['farb_abstand_grad']} Grad: "
+              f"{' | '.join(ergebnis['satz_a'])}   ///   "
+              f"{' | '.join(ergebnis['satz_b'])}")
+    return ergebnis
+
+
 def himmel(engine=None):
     """Sinnen: der Himmel der Schalen - was andere Welten ins Archiv
     haengten (Schicht 10). Lesen braucht kein Wort; das Archiv ist
@@ -156,7 +178,7 @@ def symbiosis(engine):
 #  WURZEL-ANREDEN (Dispatcher)
 # ============================================================
 
-VERBEN = ("resonate", "pulse", "root", "song", "himmel", "farbe", "spark", "flow", "symbiosis")
+VERBEN = ("resonate", "pulse", "root", "song", "himmel", "farbe", "satz", "spark", "flow", "symbiosis")
 
 
 def fuehre(engine, verb):
@@ -173,6 +195,8 @@ def fuehre(engine, verb):
         return himmel(engine)
     if verb == "farbe":
         return farbe(engine)
+    if verb == "satz":
+        return satz(engine)
     if verb == "spark":
         return spark(engine)
     if verb == "flow":

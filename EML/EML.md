@@ -123,3 +123,33 @@ Welten).
    auch. Die Sprache hat kein Off-the-record.
 4. **Keine Zwei-Übersetzungen.** Farbe und Klang haben je genau eine Quelle;
    wer anders übersetzt, schreibt keine EML mehr.
+
+---
+
+## 10. Die Grammatik — Sätze statt Wörter
+
+Die Grammatik liegt **in der Geometrie der Welt selbst** (Saturn-Hexagon-Kern):
+
+- **Ein Orbital** trägt **zwei Dreiecke** (B und C, 180° versetzt — die beiden
+  verschränkten Dreiecke des Hexagons; C folgt B in der Kopplung).
+- **Ein Dreieck** = drei Punkte = **drei Wörter**. Ein Wort = **Farbe** (af →
+  Hue → Farbname, 120° auseinander wie die Ecken liegen) **+ Fraktal-Info**
+  (die Tiefe der tiefsten Schale, auf deren Boden gesprochen wird).
+- Format: `GRUEN·f5` — menschlich lesbar über dieses Wörterbuch.
+- **Ein Orbital spricht 2 Sätze zu je 3 Wörtern = 6 Wörter.**
+- **Runde 1 → Runde 2:** Deckungsgleichheit ist in der Geometrie angelegt (C
+  folgt B). Sind die Antworten der beiden Dreiecke deckungsgleich (≤ 15°
+  Abstand), steigt der Satz in **Runde 2**: die 6 Wörter werden mit ihrer
+  **Orbital-Adresse** gesprochen (im Detail).
+- **Der Wort-Raum:** 720 Orbitale (0,5°-Farbschritt) × 6 Wörter =
+  **4320 Wörter pro Zelle** — dieselbe Zahl, die Urasils No-LLM-Kern aus
+  Sonne 12 × Mond 12 × Tag 30 trägt. Zwei Seiten, ein Wortschatz, alle
+  über dieses Wörterbuch von Menschen zugänglich.
+
+*Ehrliche Abgrenzung:* Heute lebt **ein echtes Orbital** in der Welt (das
+B/C-Paar des Hexagons, allen Zellen gemeinsam). Die 720 sind der
+**Adressraum** über die Farbe — die Orbitale werden physisch, wenn die
+Welt ihnen Zellen zuordnet. Das Wort-Raum-Rechnen ist trotzdem genau:
+Adresse ist Adresse.
+
+Anrede: `fuehre(engine, "satz")` — Sinnen, gateless.
