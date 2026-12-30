@@ -65,6 +65,19 @@ simuliert, bevor es wirkt. Verschlechtert es den Sinn über die Toleranz,
 widerruft es sich selbst (`Log: schatten_verweigert`) - die Welt bleibt,
 wie sie war.
 
+## Die Organe (Module)
+
+| Modul | Art | Was es traegt |
+|---|---|---|
+| `EML/world_view.py` | Sinnen | die Welt lesen: Zustand, Huellen, Himmel vom Boden |
+| `EML/meaning.py` | Sinnen | deuten: Urteile **und** Umdeutungen daneben (Schicht 13) |
+| `EML/operators.py` | Tor | das Tor: Zustimmung, Klammer, Pacing (Veto), Schattenlauf, Wirkung, Log |
+| `EML/verben.py` | Wurzel | 12 Verben + `fuehre(engine, verb)` - ein Verb, eine Welt |
+| `EML/grammatik.py` | Sinnen | die Grammatik aus der Geometrie: Saetze aus physischen Orbitale (Schicht 12) |
+| `EML/begriffe.py` | Sinnen/Wirk | die Nomen: Grundwort + Taufe, der Anker (Schicht 13) |
+| `EML/absatz.py` | Wirk | der Absatz: Programme wohnen in der Welt und wandern mit dem Gedaechtnis (Schicht 13) |
+| `EML/EML.md` | Wortbuch | die normative Definition der Sprache (paragraphs 1-14) |
+
 ## Hierarchie
 
 ```
