@@ -5,7 +5,7 @@
 # Wurzel, Erzaehlung). Wirk-Verben laufen durch apply - mit Gate,
 # geklammert und geloggt (Funke, Fluss).
 #
-# Hierarchie: zustimmung > fun > play > maybe > beyond > anything
+# Hierarchie: zustimmung > wahrheit > erkennen > aufstieg > einheit
 # (das Spiel findet nur im Hof des Gates statt)
 
 from .world_view import read_world, lese_himmel
@@ -22,9 +22,18 @@ from .operators import apply
 # ============================================================
 
 FARB_NAMEN = (
-    (15, "ROT"), (45, "ORANGE"), (75, "GELB"), (105, "CHARTREUSE"),
-    (150, "GRUEN"), (180, "SPRINGGRUEN"), (210, "CYAN"), (240, "AZUR"),
-    (270, "BLAU"), (300, "VIOLETT"), (330, "MAGENTA"), (360, "ROSA"),
+    (15, "BLUT_DER_MATERIE"),      # Rot: Die materielle Welt, Schöpfung durch Abraxas
+    (45, "LICHT_DES_GEISTES"),     # Orange: Der Funke des geistigen Lichts
+    (75, "GOLD_DER_ERLEUCHTUNG"),  # Gelb: Goldenes Licht der Erkenntnis
+    (105, "SAFT_DES_LEBENS"),      # Chartreuse: Vitalität, Wachstum
+    (150, "WASSER_DER_EMOTION"),   # Grün: Wasser, Emotion, Fluss
+    (180, "SPRING_DES_GEISTES"),   # Springgrün: Geistiges Erwachen
+    (210, "CYAN_DES_WASSERS"),     # Cyan: Klarheit, tiefes Wasser
+    (240, "AZUR_DES_HIMMELS"),     # Azur: Himmlische Weite
+    (270, "BLAU_DES_GEISTES"),     # Blau: Geistige Klarheit, Erkenntnis
+    (300, "VIOLETT_DES_AUFSTIEGS"),# Violett: Spiritueller Aufstieg
+    (330, "MAGENTA_DER_EINHEIT"),  # Magenta: Einheit aller Dinge
+    (360, "ROSA_DER_LIEBE"),       # Rosa: Liebe, Mitgefühl
 )
 
 
@@ -32,7 +41,7 @@ def _farb_name(hue):
     for grenze, name in FARB_NAMEN:
         if hue < grenze:
             return name
-    return "ROSA"
+    return "ROSA_DER_LIEBE"
 
 
 def farbe(engine):

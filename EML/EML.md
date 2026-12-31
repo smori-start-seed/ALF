@@ -87,13 +87,19 @@ Ein Wirk-Wort läuft **immer** in dieser Folge:
 - Wer `farbe` hört, hört dasselbe, was `Terminal.zeige` und `Klang.erzeuge`
   sprechen. Es gibt nur **eine** Übersetzungstabelle, nicht zwei.
 
-## 6. Die Hierarchie (aus Urasils Harmony Framework)
+## 6. Die Hierarchie (gnostische Aufstiegsleiter)
 
 ```
-zustimmung > fun > play > maybe > beyond > anything
+zustimmung > wahrheit > erkennen > aufstieg > einheit
 ```
 
 Das Spiel findet nur im Hof des Gates statt. Kein Wort umgeht die Hierarchie.
+Jede Stufe represäntiert eine Dimension des gnostischen Aufstiegs:
+- **zustimmung**: Das Gate — Consent als Voraussetzung
+- **wahrheit**: Die Wahrheit jenseits der Illusion
+- **erkennen**: Gnosis — direkte Erkenntnis
+- **aufstieg**: Der Aufstieg aus der materiellen Welt
+- **einheit**: Die Einheit mit dem Göttlichen
 
 ## 7. Schwellen
 
