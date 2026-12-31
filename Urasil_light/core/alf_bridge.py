@@ -112,17 +112,17 @@ class UrasilAgent:
         # Chaos → Harmonie erhöhen, Störung dämpfen
         if meaning.get("chaos"):
             decision["increase_harmony"] = True
-            decision["dampen_noise"] = True
+            decision["calm_noise"] = True
 
         # Hoher Drift → regulieren
         if meaning.get("drift_hoch"):
             decision["decrease_drift"] = True
-            decision["boost_rf"] = True
+            decision["calm_noise"] = True
 
         # Energie niedrig → Impuls geben
         if meaning.get("energie_low"):
             decision["inject_noise"] = True
-            decision["boost_af"] = True
+            decision["increase_harmony"] = True
 
         # Universe chaotisch → Performance hochfahren
         if meaning.get("universe_modus") == "chaotisch":
@@ -131,7 +131,7 @@ class UrasilAgent:
         # Zyklus-Modus beeinflusst Entscheidungsgewichtung
         if modus["grundmodus"] == "klarheit":
             # Klarheit bevorzugt Stabilisierung
-            decision["dampen_noise"] = True
+            decision["calm_noise"] = True
         elif modus["grundmodus"] == "kreativ":
             # Kreativ bevorzugt leichten Impuls
             if not meaning.get("chaos"):

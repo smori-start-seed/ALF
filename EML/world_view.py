@@ -73,7 +73,9 @@ def read_world(engine):
             "harmonie": getattr(uni, "harmonie", None) if uni else None,
             "drift": getattr(uni, "drift", None) if uni else None,
             "energy": getattr(uni, "energy", None) if uni else None,
+            "modus": getattr(uni, "modus", None) if uni else None,
         },
+        "harmonie_feld": dict(getattr(engine, "harmonie_feld", {}) or {}),
     }
 
     # Die Schalen (Schicht 9): Farben und Fraktal der Entstehung, Reife,

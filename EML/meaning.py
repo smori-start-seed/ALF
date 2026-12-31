@@ -5,6 +5,7 @@
 # Die Grenzen der Urteile stehen in EML/config.py.
 
 from .config import *
+from .schema import MEANING_DEFAULTS
 
 
 def interpret(world_state: dict) -> dict:
@@ -12,7 +13,7 @@ def interpret(world_state: dict) -> dict:
     m = world_state.get("meta", {})
     u = world_state.get("universe", {})
 
-    meaning = {}
+    meaning = dict(MEANING_DEFAULTS)
 
     # Sphere-Harmonie
     h_s = s.get("harmonie")
@@ -43,7 +44,40 @@ def interpret(world_state: dict) -> dict:
     if h_u is not None:
         meaning["universe_shift"] = abs(h_u - 0.5)
 
-    # Die Schalen (Schicht 9): Ursprung, Reife, Braeuche, die offene Frage
+    d_u = u.get("drift")
+    if h_u is not None:
+        meaning["af_state"] = (
+            "erregt" if h_u > SPHERE_STABIL_AB
+            else "ruhig" if h_u <= SPHERE_FRAGIL_AB
+            else "neutral"
+        )
+    if d_u is not None:
+        meaning["pf_state"] = (
+            "aktiv" if d_u < SPHERE_FRAGIL_AB
+            else "träge" if d_u > SPHERE_STABIL_AB
+            else "stabil"
+        )
+        meaning["drift_hoch"] = d_u > DRIFT_HOCH_AB
+    stoer = world_state.get("harmonie_feld", {}).get("stoerimpulse")
+    if stoer is not None:
+        meaning["rf_state"] = (
+            "reguliert" if stoer < SPHERE_FRAGIL_AB
+            else "offen" if stoer > SPHERE_STABIL_AB
+            else "balanciert"
+        )
+    if u.get("modus") is not None:
+        meaning["universe_modus"] = u["modus"]
+    meaning["chaos"] = bool(
+        meaning.get("sphere_chaos") or meaning["universe_modus"] == "chaotisch"
+    )
+    meaning["stabil"] = bool(
+        meaning.get("sphere_stabil") or meaning["universe_modus"] == "sanft"
+    )
+    meaning["drift_hoch"] = bool(
+        meaning.get("sphere_drift_hoch") or meaning["drift_hoch"]
+    )
+
+    # Die Schalen (Schicht 9): Ursprung, Reife, Braeuche und die offene Frage
     huellen = world_state.get("huellen") or []
     if huellen:
         meaning["huelle_anzahl"] = len(huellen)
@@ -60,4 +94,3 @@ def interpret(world_state: dict) -> dict:
         meaning["himmel_leer"] = himmel.get("urspruenge", 0) == 0
 
     return meaning
-
