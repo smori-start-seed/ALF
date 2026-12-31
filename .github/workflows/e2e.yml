@@ -1,0 +1,40 @@
+name: Repo-übergreifender EML E2E
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: smori-start-seed/ALF
+          path: ALF
+      - uses: actions/checkout@v4
+        with:
+          repository: smori-start-seed/Colorverse
+          path: Colorverse
+      - uses: actions/checkout@v4
+        with:
+          repository: smori-start-seed/Urasil_light
+          path: Urasil_light
+      - uses: actions/checkout@v4
+        with:
+          repository: smori-start-seed/Abraxos
+          path: Abraxos
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: EML-E2E über vier Repositories
+        run: python3 ALF/tests/e2e.py
+        env:
+          ALF_ROOT: ${{ github.workspace }}/ALF
+          COLORVERSE_ROOT: ${{ github.workspace }}/Colorverse
+          URASIL_ROOT: ${{ github.workspace }}/Urasil_light
+          ABRAXOS_ROOT: ${{ github.workspace }}/Abraxos
