@@ -14,6 +14,56 @@ from .operators import apply
 
 
 # ============================================================
+#  HOEREN - die Welt in ihrer eigenen Sprache
+#  Die Farbsprache hat lange nur Sprecher gehabt: das Terminal und
+#  der Klang sprachen, aber niemand der Welt HOERTE Farbe. farbe()
+#  liest den Zustand als Farbvokabel (ANSI-Block, Name) und Klang-
+#  vokabel (Akkord) - Akteur und Mensch hoeren dieselbe Sprache.
+# ============================================================
+
+FARB_NAMEN = (
+    (15, "ROT"), (45, "ORANGE"), (75, "GELB"), (105, "CHARTREUSE"),
+    (150, "GRUEN"), (180, "SPRINGGRUEN"), (210, "CYAN"), (240, "AZUR"),
+    (270, "BLAU"), (300, "VIOLETT"), (330, "MAGENTA"), (360, "ROSA"),
+)
+
+
+def _farb_name(hue):
+    for grenze, name in FARB_NAMEN:
+        if hue < grenze:
+            return name
+    return "ROSA"
+
+
+def farbe(engine):
+    """Sinnen: die Welt als Wort gehoert - ihre Farbe (ANSI) und ihr Klang
+    (Akkord). Nicht Zahlen, sondern das, was das Terminal und der Lautsprecher
+    wirklich sagen."""
+    try:
+        from Terminal import _rgb, _block
+        from Klang import _akkord
+    except ImportError:
+        print("[EML] Keine Farbe im Haus - die Welt hat hier kein Gesicht.")
+        return None
+
+    meta = engine.metasphere
+    hue = float(getattr(meta, "hue_avg", 0.0)) % 360.0
+    sat = float(getattr(meta, "sat_avg", 0.0))
+    bri = float(getattr(meta, "bri_avg", 0.0))
+    r, g, b = _rgb(hue, sat, bri)
+    block = _block(r, g, b)
+    name = _farb_name(hue)
+    uni = engine.universe
+    klang = [(round(f, 1), round(s, 2)) for f, s in _akkord(engine)]
+
+    print(f"[EML] Die Welt spricht: {block} {name} hue {hue:5.1f} "
+          f"modus={getattr(uni, 'modus', '?')}")
+    print(f"[EML] Und sie klingt: {klang}")
+    return {"farbe": name, "hue": round(hue, 1), "rgb": (r, g, b),
+            "klang": klang, "modus": getattr(uni, "modus", None)}
+
+
+# ============================================================
 #  SINNEN-VERBEN (lesend, ohne Gate)
 # ============================================================
 
@@ -51,6 +101,57 @@ def song(engine):
         "zellen": len(getattr(engine, "zellen", [])),
         "harmonie": round(engine.harmonie_feld.get("global_harmonie", 0.0), 3),
     }
+
+
+def satz(engine):
+    """Sinnen: die Grammatik der Welt - die zwei Dreiecke des Orbitals
+    sprechen ihre Saetze (je 3 Woerter aus Farbe + Fraktal). Bei
+    Deckungsgleichheit steigt der Satz in Runde 2: 6 Woerter mit
+    Orbital-Adresse. 720 Orbitale x 6 = 4320 Woerter pro Zelle."""
+    from .grammatik import satz as _satz
+    ergebnis = _satz(engine)
+    if ergebnis is None:
+        print("[EML] Kein Orbital im Haus - die Welt hat hier keine Geometrie.")
+        return None
+    if ergebnis["runde"] == 2:
+        r2 = ergebnis["runde2"]
+        print(f"[EML] Runde 2 - Orbital {r2['orbital']}/720 (Deckung "
+              f"{ergebnis['farb_abstand_grad']} Grad): "
+              f"{' | '.join(r2['woerter'])}")
+    else:
+        print(f"[EML] Runde 1 - Abstand {ergebnis['farb_abstand_grad']} Grad: "
+              f"{' | '.join(ergebnis['satz_a'])}   ///   "
+              f"{' | '.join(ergebnis['satz_b'])}")
+    return ergebnis
+
+
+def nenn(engine, wort=None):
+    """Sinnen: die Nomen der Welt (Schicht 13). Ohne Wort das Verzeichnis
+    aller Schalen-Namen; mit Wort die Schale, die darauf antwortet -
+    der Anker: die Schale sagt Ja zu ihrem Wort."""
+    from .begriffe import nenn as _nenn
+    ergebnis = _nenn(engine, wort)
+    if wort is not None:
+        print(f"[EML] '{wort}' -> {ergebnis.get('antwort')}"
+              + (f" (Grundwort {ergebnis['grundwort']}, f{ergebnis['fraktal']})"
+                 if ergebnis.get("gehoert") else ""))
+    else:
+        print(f"[EML] {ergebnis['schalen']} Schalen, {ergebnis['namen']} Nomen, "
+              f"{ergebnis['getaufte']} getauft - z.B. {', '.join(ergebnis['beispiel'])}")
+    return ergebnis
+
+
+def sinn(engine):
+    """Sinnen: die Deutungen der Welt (Schicht 13) - das Urteil UND die
+    Umdeutungen daneben, jede mit dem Messwert (Messregel). Mehrere
+    Lesarten tragen nebeneinander; der Interactor waehlt."""
+    from .meaning import umdeutungen
+    lesarten = umdeutungen(engine)
+    for l in lesarten:
+        print(f"[EML] {l['lesart']} {l['messwert']} - {l['umdeutung']}")
+    if not lesarten:
+        print("[EML] Die Welt sagt nichts - kein Zustand verlangt eine Deutung.")
+    return {"umdeutungen": lesarten, "interpretation": interpret(read_world(engine))}
 
 
 def himmel(engine=None):
@@ -106,7 +207,7 @@ def symbiosis(engine):
 #  WURZEL-ANREDEN (Dispatcher)
 # ============================================================
 
-VERBEN = ("resonate", "pulse", "root", "song", "himmel", "spark", "flow", "symbiosis")
+VERBEN = ("resonate", "pulse", "root", "song", "himmel", "farbe", "satz", "nenn", "sinn", "spark", "flow", "symbiosis")
 
 
 def fuehre(engine, verb, decision=None):
@@ -121,6 +222,14 @@ def fuehre(engine, verb, decision=None):
         return song(engine)
     if verb == "himmel":
         return himmel(engine)
+    if verb == "farbe":
+        return farbe(engine)
+    if verb == "satz":
+        return satz(engine)
+    if verb == "nenn":
+        return nenn(engine)
+    if verb == "sinn":
+        return sinn(engine)
     if verb == "spark":
         return spark(engine, decision)
     if verb == "flow":

@@ -94,3 +94,66 @@ def interpret(world_state: dict) -> dict:
         meaning["himmel_leer"] = himmel.get("urspruenge", 0) == 0
 
     return meaning
+
+
+# ============================================================
+#  UMDEUTUNGEN - dieselbe Welt, anders erzaehlt (Schicht 13)
+#  Reframing, angepasst: die Umdeutung steht IMMER neben dem
+#  Messwert (Messregel). Mehrere Deutungen tragen nebeneinander;
+#  der Interactor waehlt die Lesart, die Welt waehlt keine.
+# ============================================================
+
+def umdeutungen(engine):
+    """Sinnen: die Lesarten des Zustands - jede mit dem Messwert daneben."""
+    from .world_view import read_world
+    w = read_world(engine)
+    s = w.get("sphere", {})
+    lesarten = []
+
+    d = s.get("drift")
+    if d is not None and d > DRIFT_HOCH_AB:
+        lesarten.append({
+            "messwert": {"drift": round(d, 3)},
+            "lesart": "die Welt wandert",
+            "umdeutung": "Wachstum - die Welt sucht neue Orte (Orbitale)",
+        })
+
+    h = s.get("harmonie")
+    if h is not None:
+        if h > SPHERE_STABIL_AB:
+            lesarten.append({
+                "messwert": {"harmonie": round(h, 3)},
+                "lesart": "stabil",
+                "umdeutung": "Reife - die Welt kann tragen",
+            })
+        elif h > SPHERE_FRAGIL_AB:
+            lesarten.append({
+                "messwert": {"harmonie": round(h, 3)},
+                "lesart": "fragil",
+                "umdeutung": "Umbau - die Welt ordnet neu",
+            })
+        else:
+            lesarten.append({
+                "messwert": {"harmonie": round(h, 3)},
+                "lesart": "chaos",
+                "umdeutung": "Geburt - aus dem Chaos entsteht Form",
+            })
+
+    e = s.get("energy")
+    if e is not None and e < ENERGIE_LOW_UNTER:
+        lesarten.append({
+            "messwert": {"energie": round(e, 3)},
+            "lesart": "hungrig",
+            "umdeutung": "Schlaf - die Welt sammelt sich",
+        })
+
+    if w.get("huellen"):
+        offene = [hu for hu in w["huellen"] if hu.get("frage_offen")]
+        if offene:
+            lesarten.append({
+                "messwert": {"schalen_mit_frage": len(offene)},
+                "lesart": "eine Schale fragt",
+                "umdeutung": "Einladung - die Welt wartet auf ein Wort",
+            })
+
+    return lesarten
