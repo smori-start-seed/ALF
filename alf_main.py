@@ -58,9 +58,9 @@ def alf_loop(steps=500, delay=0.05):
         # 4. Entscheidung zuruecksprechen: die groben Worte als Verben,
         #    der feine Korn als Impuls - beides durchs Gate
         if decision.get("inject_noise"):
-            gesprochen = fuehre(engine, "spark")
+            gesprochen = fuehre(engine, "spark", decision)
         elif decision.get("calm_noise") or decision.get("decrease_drift"):
-            gesprochen = fuehre(engine, "flow")
+            gesprochen = fuehre(engine, "flow", decision)
         else:
             gesprochen = apply(engine, decision)
 

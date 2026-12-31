@@ -183,14 +183,14 @@ def himmel(engine=None):
 #  WIRK-VERBEN (durchs Gate)
 # ============================================================
 
-def spark(engine):
+def spark(engine, decision=None):
     """Wirk: Neuigkeit in die Welt - inject novelty (durchs Gate)."""
-    return apply(engine, {"inject_noise": True})
+    return apply(engine, decision or {"inject_noise": True})
 
 
-def flow(engine):
+def flow(engine, decision=None):
     """Wirk: Reibung loesen - simplify (durchs Gate)."""
-    return apply(engine, {"calm_noise": True, "decrease_drift": True})
+    return apply(engine, decision or {"calm_noise": True, "decrease_drift": True})
 
 
 def symbiosis(engine):
@@ -210,7 +210,7 @@ def symbiosis(engine):
 VERBEN = ("resonate", "pulse", "root", "song", "himmel", "farbe", "satz", "nenn", "sinn", "spark", "flow", "symbiosis")
 
 
-def fuehre(engine, verb):
+def fuehre(engine, verb, decision=None):
     """Die Wurzel-Anrede: ein Verb, eine Welt. Urasil spricht in die Welt."""
     if verb == "resonate":
         return resonate(engine)
@@ -231,9 +231,9 @@ def fuehre(engine, verb):
     if verb == "sinn":
         return sinn(engine)
     if verb == "spark":
-        return spark(engine)
+        return spark(engine, decision)
     if verb == "flow":
-        return flow(engine)
+        return flow(engine, decision)
     if verb == "symbiosis":
         return symbiosis(engine)
     print(f"[EML] Unbekanntes Verb: {verb} - bekannte: {', '.join(VERBEN)}")
